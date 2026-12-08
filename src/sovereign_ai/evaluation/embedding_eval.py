@@ -27,6 +27,7 @@ def main() -> None:
     parser.add_argument("--model", required=True)
     parser.add_argument("--query-prefix", default="")
     parser.add_argument("--doc-prefix", default="")
+    parser.add_argument("--tag", default="", help="suffix for the results file name")
     args = parser.parse_args()
 
     from fastembed import TextEmbedding  # only the "models" dependency group has it
@@ -48,10 +49,12 @@ def main() -> None:
 
     rankings = rank_documents(query_vecs, doc_vecs)
     all_ranks, same, cross, missed = [], [], [], []
+    per_question = {}
     for question, ranking in zip(questions, rankings, strict=True):
         correct = doc_index[question.relevant_doc]
         rank = rank_of(ranking, correct)
         all_ranks.append(rank)
+        per_question[question.id] = rank
         (same if question.lang == corpus[correct].lang else cross).append(rank)
         if rank > 3:
             missed.append(question.id)
@@ -70,6 +73,7 @@ def main() -> None:
         "same_language": summarize_ranks(same),
         "cross_lingual": summarize_ranks(cross),
         "missed_top3": missed,
+        "ranks": per_question,
     }
     result["passes_threshold"] = (
         result["same_language"]["recall_at_3"] >= MIN_RECALL_AT_3
@@ -77,7 +81,8 @@ def main() -> None:
     )
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    out = RESULTS_DIR / f"embeddings-{args.model.replace('/', '__')}.json"
+    suffix = f"-{args.tag}" if args.tag else ""
+    out = RESULTS_DIR / f"embeddings-{args.model.replace('/', '__')}{suffix}.json"
     out.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2, ensure_ascii=False))
     print(f"\nwritten: {out}")
