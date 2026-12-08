@@ -1,0 +1,32 @@
+name: sovereignai
+
+services:
+  opa:
+    image: openpolicyagent/opa:1.23.0
+    profiles: ["core"]
+    command: ["run", "--server", "--addr", "0.0.0.0:8181", "/policies"]
+    user: "10001:10001"
+    volumes:
+      - ./policies/rego:/policies:ro
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+
+  gateway:
+    build: .
+    image: sovereignai/gateway:dev
+    profiles: ["core"]
+    depends_on:
+      - opa
+    environment:
+      SOVEREIGNAI_ENVIRONMENT: dev
+      SOVEREIGNAI_OPA_URL: http://opa:8181
+    ports:
+      - "127.0.0.1:8000:8000"
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m

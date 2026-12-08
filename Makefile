@@ -10,6 +10,9 @@ help: ## Show available commands
 > @echo "  make lint     Check code style and common errors"
 > @echo "  make test-policy  Run OPA policy tests (Docker)"
 > @echo "  make build    Build the gateway Docker image"
+> @echo "  make up       Start gateway + OPA in Docker (profile core)"
+> @echo "  make stop     Stop and remove the Docker stack"
+> @echo "  make logs     Follow gateway logs"
 > @echo "  make format   Auto-format code"
 
 install:
@@ -43,3 +46,13 @@ opa-down:
 .PHONY: build
 build:
 > docker build -t sovereignai/gateway:dev .
+
+.PHONY: up stop logs
+up:
+> docker compose --profile core up -d --build
+
+stop:
+> docker compose --profile core down
+
+logs:
+> docker compose --profile core logs -f gateway
