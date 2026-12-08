@@ -8,6 +8,7 @@ help: ## Show available commands
 > @echo "  make run      Run the API locally on port 8000 (auto-reload)"
 > @echo "  make test     Run unit tests"
 > @echo "  make lint     Check code style and common errors"
+> @echo "  make test-policy  Run OPA policy tests (Docker)"
 > @echo "  make format   Auto-format code"
 
 install:
@@ -24,3 +25,9 @@ lint:
 
 format:
 > uv run ruff format .
+
+OPA_IMAGE ?= openpolicyagent/opa:1.23.0
+
+.PHONY: test-policy
+test-policy:
+> docker run --rm -v "$(CURDIR)/policies:/policies:ro" $(OPA_IMAGE) test /policies -v
