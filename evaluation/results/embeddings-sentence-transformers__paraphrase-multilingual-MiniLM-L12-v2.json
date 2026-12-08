@@ -1,0 +1,30 @@
+{
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "dimension": 384,
+  "query_prefix": "",
+  "doc_prefix": "",
+  "load_seconds": 1.51,
+  "embed_seconds": 1.02,
+  "ms_per_text": 28.3,
+  "peak_memory_mib": 689,
+  "overall": {
+    "n": 24,
+    "recall_at_1": 0.9166666666666666,
+    "recall_at_3": 1.0,
+    "mrr": 0.9583333333333334
+  },
+  "same_language": {
+    "n": 12,
+    "recall_at_1": 0.8333333333333334,
+    "recall_at_3": 1.0,
+    "mrr": 0.9166666666666666
+  },
+  "cross_lingual": {
+    "n": 12,
+    "recall_at_1": 1.0,
+    "recall_at_3": 1.0,
+    "mrr": 1.0
+  },
+  "missed_top3": [],
+  "passes_threshold": true
+}
