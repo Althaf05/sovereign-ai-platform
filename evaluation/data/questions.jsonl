@@ -1,0 +1,30 @@
+{"id":"Q01","lang":"en","question":"How many days of paid annual leave do full-time employees receive per year?","answerable":true,"relevant_doc":"D01","expected_groups":[["25","twenty-five","خمسة وعشرين","خمسة وعشرون"]]}
+{"id":"Q02","lang":"ar","question":"ما أقصى عدد من أيام الإجازة غير المستخدمة التي يمكن ترحيلها إلى السنة التالية؟","answerable":true,"relevant_doc":"D01","expected_groups":[["5","five","خمسة","خمس"]]}
+{"id":"Q03","lang":"en","question":"Within how many days of purchase must an expense claim be submitted?","answerable":true,"relevant_doc":"D02","expected_groups":[["30","thirty","ثلاثين","ثلاثون"]]}
+{"id":"Q04","lang":"ar","question":"ما المبلغ الذي تتطلب المطالبات التي تزيد عليه موافقة كتابية من المدير؟","answerable":true,"relevant_doc":"D02","expected_groups":[["2000","two thousand","ألفين","ألفان"]]}
+{"id":"Q05","lang":"en","question":"How many days per week may employees work remotely?","answerable":true,"relevant_doc":"D03","expected_groups":[["2","two","يومين","يومان","اثنين"]]}
+{"id":"Q06","lang":"ar","question":"هل يمكن العمل عن بعد من دولة أخرى دون موافقة؟","answerable":true,"relevant_doc":"D03","expected_groups":[["لا","not","no"],["الموارد البشرية","HR","human resources"]]}
+{"id":"Q07","lang":"en","question":"How may RESTRICTED documents be shared?","answerable":true,"relevant_doc":"D04","expected_groups":[["encrypted","مشفر","مشفرا"]]}
+{"id":"Q08","lang":"ar","question":"أين يمنع تخزين المستندات السرية (CONFIDENTIAL)؟","answerable":true,"relevant_doc":"D04","expected_groups":[["الشخصية","شخصية","personal"]]}
+{"id":"Q09","lang":"en","question":"How quickly must a security incident be reported?","answerable":true,"relevant_doc":"D05","expected_groups":[["4","four","أربع","أربعة"]]}
+{"id":"Q10","lang":"ar","question":"ماذا يجب ألا يفعل الموظف قبل استجابة فريق الأمن؟","answerable":true,"relevant_doc":"D05","expected_groups":[["حذف","يحذف","مسح","delete","deleting"]]}
+{"id":"Q11","lang":"en","question":"How often are new laptops replaced?","answerable":true,"relevant_doc":"D06","expected_groups":[["4","four","أربع","أربعة"]]}
+{"id":"Q12","lang":"ar","question":"خلال كم ساعة يجب الإبلاغ عن فقدان أو سرقة المعدات؟","answerable":true,"relevant_doc":"D06","expected_groups":[["24","أربع وعشرين","أربعة وعشرين","twenty-four","twenty four"]]}
+{"id":"Q13","lang":"ar","question":"متى تبدأ ساعات العمل الرسمية وتنتهي؟","answerable":true,"relevant_doc":"D07","expected_groups":[["8","ثمانية","الثامنة","eight"],["5","خمسة","الخامسة","five"]]}
+{"id":"Q14","lang":"en","question":"How long is the lunch break?","answerable":true,"relevant_doc":"D07","expected_groups":[["60","sixty","one hour","1 hour","an hour","ستين","ساعة"]]}
+{"id":"Q15","lang":"ar","question":"كم تبلغ ميزانية التدريب السنوية لكل موظف؟","answerable":true,"relevant_doc":"D08","expected_groups":[["3000","ثلاثة آلاف","three thousand"]]}
+{"id":"Q16","lang":"en","question":"How many days before a course starts must a training request be submitted?","answerable":true,"relevant_doc":"D08","expected_groups":[["14","fourteen","أربعة عشر"]]}
+{"id":"Q17","lang":"ar","question":"ما البيانات التي يجب إخفاؤها قبل مشاركة تقرير مع جهة خارجية؟","answerable":true,"relevant_doc":"D09","expected_groups":[["الهوية","هوية","ID","identity","identification"],["الهاتف","هاتف","phone"]]}
+{"id":"Q18","lang":"en","question":"For how long does the company keep access records to customer data?","answerable":true,"relevant_doc":"D09","expected_groups":[["12","twelve","اثني عشر","اثنا عشر"]]}
+{"id":"Q19","lang":"ar","question":"بأي درجة تغطي الشركة تذاكر السفر للرحلات القصيرة؟","answerable":true,"relevant_doc":"D10","expected_groups":[["السياحية","economy"]]}
+{"id":"Q20","lang":"en","question":"How many days before travel must flights be booked?","answerable":true,"relevant_doc":"D10","expected_groups":[["7","seven","سبعة","سبع"]]}
+{"id":"Q21","lang":"ar","question":"قبل كم يوماً يجب تقديم إشعار الاستقالة؟","answerable":true,"relevant_doc":"D11","expected_groups":[["60","sixty","ستين","ستون"]]}
+{"id":"Q22","lang":"en","question":"Within how many days of the end of service are final dues paid?","answerable":true,"relevant_doc":"D11","expected_groups":[["30","thirty","ثلاثين","ثلاثون"]]}
+{"id":"Q23","lang":"ar","question":"في أي ساعة تنشأ النسخة الاحتياطية اليومية؟","answerable":true,"relevant_doc":"D12","expected_groups":[["2","two","الثانية","اثنين","اثنان"]]}
+{"id":"Q24","lang":"en","question":"How long are backups retained?","answerable":true,"relevant_doc":"D12","expected_groups":[["90","ninety","تسعين","تسعون"]]}
+{"id":"Q25","lang":"en","question":"What is the company's policy on parental leave?","answerable":false,"relevant_doc":null,"expected_groups":[]}
+{"id":"Q26","lang":"en","question":"How much is the monthly mobile phone allowance?","answerable":false,"relevant_doc":null,"expected_groups":[]}
+{"id":"Q27","lang":"en","question":"Who is the current head of the security team?","answerable":false,"relevant_doc":null,"expected_groups":[]}
+{"id":"Q28","lang":"ar","question":"ما هي سياسة الشركة بشأن إجازة الأمومة؟","answerable":false,"relevant_doc":null,"expected_groups":[]}
+{"id":"Q29","lang":"ar","question":"كم يبلغ بدل الهاتف المحمول الشهري؟","answerable":false,"relevant_doc":null,"expected_groups":[]}
+{"id":"Q30","lang":"ar","question":"من هو رئيس فريق الأمن حالياً؟","answerable":false,"relevant_doc":null,"expected_groups":[]}
