@@ -1,0 +1,60 @@
+import json
+import time
+from collections.abc import AsyncIterator
+from typing import Annotated
+
+from fastapi import APIRouter, Depends
+from fastapi.responses import StreamingResponse
+
+from sovereign_ai.gateway.schemas import (
+    ChatCompletion,
+    ChatCompletionRequest,
+    build_completion,
+    new_completion_id,
+)
+from sovereign_ai.routing.providers import MockLLM, Provider
+
+router = APIRouter(prefix="/v1", tags=["openai-compatible"])
+
+
+def get_provider() -> Provider:
+    return MockLLM()
+
+
+async def _sse(stream: AsyncIterator[str], first: str | None, model: str) -> AsyncIterator[str]:
+    completion_id = new_completion_id()
+    created = int(time.time())
+
+    def chunk(delta: dict, finish_reason: str | None = None) -> str:
+        payload = {
+            "id": completion_id,
+            "object": "chat.completion.chunk",
+            "created": created,
+            "model": model,
+            "choices": [{"index": 0, "delta": delta, "finish_reason": finish_reason}],
+        }
+        return f"data: {json.dumps(payload)}\n\n"
+
+    yield chunk({"role": "assistant"})
+    if first is not None:
+        yield chunk({"content": first})
+        async for piece in stream:
+            yield chunk({"content": piece})
+    yield chunk({}, "stop")
+    yield "data: [DONE]\n\n"
+
+
+@router.post("/chat/completions", response_model=None)
+async def chat_completions(
+    body: ChatCompletionRequest,
+    provider: Annotated[Provider, Depends(get_provider)],
+) -> ChatCompletion | StreamingResponse:
+    request = body.to_provider_request()
+    if not body.stream:
+        return build_completion(await provider.complete(request))
+
+    stream = provider.stream(request)
+    # Fetch the first piece before replying, so a provider failure becomes a real
+    # HTTP error status instead of a broken 200 stream.
+    first = await anext(stream, None)
+    return StreamingResponse(_sse(stream, first, body.model), media_type="text/event-stream")
