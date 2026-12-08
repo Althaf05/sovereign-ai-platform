@@ -9,6 +9,7 @@ help: ## Show available commands
 > @echo "  make test     Run unit tests"
 > @echo "  make lint     Check code style and common errors"
 > @echo "  make test-policy  Run OPA policy tests (Docker)"
+> @echo "  make build    Build the gateway Docker image"
 > @echo "  make format   Auto-format code"
 
 install:
@@ -38,3 +39,7 @@ opa-up:
 
 opa-down:
 > docker stop sovereignai-opa
+
+.PHONY: build
+build:
+> docker build -t sovereignai/gateway:dev .
