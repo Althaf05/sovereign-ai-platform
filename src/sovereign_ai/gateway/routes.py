@@ -6,13 +6,16 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 from fastapi.responses import StreamingResponse
 
+from sovereign_ai.gateway.errors import GatewayError
 from sovereign_ai.gateway.schemas import (
     ChatCompletion,
     ChatCompletionRequest,
     build_completion,
     new_completion_id,
 )
+from sovereign_ai.identity.auth import current_tenant
 from sovereign_ai.routing.providers import MockLLM, Provider
+from sovereign_ai.tenants.models import Tenant
 
 router = APIRouter(prefix="/v1", tags=["openai-compatible"])
 
@@ -47,8 +50,14 @@ async def _sse(stream: AsyncIterator[str], first: str | None, model: str) -> Asy
 @router.post("/chat/completions", response_model=None)
 async def chat_completions(
     body: ChatCompletionRequest,
+    tenant: Annotated[Tenant, Depends(current_tenant)],
     provider: Annotated[Provider, Depends(get_provider)],
 ) -> ChatCompletion | StreamingResponse:
+    if body.model not in tenant.allowed_models:
+        raise GatewayError(
+            403, "model_not_permitted", f"Model '{body.model}' is not permitted for this tenant."
+        )
+
     request = body.to_provider_request()
     if not body.stream:
         return build_completion(await provider.complete(request))

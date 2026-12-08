@@ -1,7 +1,12 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
 from sovereign_ai import __version__
+from sovereign_ai.config import get_settings
+from sovereign_ai.gateway.errors import GatewayError
 from sovereign_ai.gateway.routes import router as openai_router
 from sovereign_ai.routing.providers import (
     ProviderError,
@@ -9,6 +14,7 @@ from sovereign_ai.routing.providers import (
     ProviderTimeout,
     ProviderUnavailable,
 )
+from sovereign_ai.tenants.store import InMemoryTenantStore, TenantStore
 
 _ERROR_MAP: dict[type[ProviderError], tuple[int, str]] = {
     ProviderRateLimited: (429, "rate_limit_error"),
@@ -17,12 +23,38 @@ _ERROR_MAP: dict[type[ProviderError], tuple[int, str]] = {
 }
 
 
-def create_app() -> FastAPI:
-    app = FastAPI(title="SovereignAI", version=__version__)
+def _seed_demo_tenants(store: InMemoryTenantStore) -> None:
+    print("\n[DEV ONLY] Demo tenants created. Keys change on every restart:", flush=True)
+    for name in ("demo-a", "demo-b"):
+        tenant, key = store.add_tenant(name, {"mock-small"})
+        print(f"  {name} ({tenant.id}): {key}", flush=True)
+    print(flush=True)
+
+
+def create_app(tenant_store: TenantStore | None = None) -> FastAPI:
+    seed_demo = tenant_store is None and get_settings().environment == "dev"
+    store = tenant_store if tenant_store is not None else InMemoryTenantStore()
+
+    @asynccontextmanager
+    async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+        if seed_demo:
+            _seed_demo_tenants(store)  # type: ignore[arg-type]
+        yield
+
+    app = FastAPI(title="SovereignAI", version=__version__, lifespan=lifespan)
+    app.state.tenant_store = store
 
     @app.get("/health", tags=["ops"])
     def health() -> dict[str, str]:
         return {"status": "ok", "service": "sovereignai", "version": __version__}
+
+    @app.exception_handler(GatewayError)
+    async def gateway_error_handler(_: Request, exc: GatewayError) -> JSONResponse:
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={"error": {"message": exc.message, "type": exc.error_type}},
+            headers=exc.headers,
+        )
 
     @app.exception_handler(ProviderError)
     async def provider_error_handler(_: Request, exc: ProviderError) -> JSONResponse:
