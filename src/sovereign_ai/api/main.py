@@ -8,6 +8,7 @@ from sovereign_ai import __version__
 from sovereign_ai.config import get_settings
 from sovereign_ai.gateway.errors import GatewayError
 from sovereign_ai.gateway.routes import router as openai_router
+from sovereign_ai.policies.client import OpaClient, PolicyClient
 from sovereign_ai.routing.providers import (
     ProviderError,
     ProviderRateLimited,
@@ -31,18 +32,30 @@ def _seed_demo_tenants(store: InMemoryTenantStore) -> None:
     print(flush=True)
 
 
-def create_app(tenant_store: TenantStore | None = None) -> FastAPI:
-    seed_demo = tenant_store is None and get_settings().environment == "dev"
+def create_app(
+    tenant_store: TenantStore | None = None,
+    policy_client: PolicyClient | None = None,
+) -> FastAPI:
+    settings = get_settings()
+    seed_demo = tenant_store is None and settings.environment == "dev"
     store = tenant_store if tenant_store is not None else InMemoryTenantStore()
+
+    default_opa: OpaClient | None = None
+    if policy_client is None:
+        default_opa = OpaClient(settings.opa_url, settings.opa_timeout_seconds)
+        policy_client = default_opa
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         if seed_demo:
             _seed_demo_tenants(store)  # type: ignore[arg-type]
         yield
+        if default_opa is not None:
+            await default_opa.aclose()
 
     app = FastAPI(title="SovereignAI", version=__version__, lifespan=lifespan)
     app.state.tenant_store = store
+    app.state.policy_client = policy_client
 
     @app.get("/health", tags=["ops"])
     def health() -> dict[str, str]:

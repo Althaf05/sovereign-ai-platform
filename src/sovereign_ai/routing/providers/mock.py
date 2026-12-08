@@ -29,6 +29,7 @@ class MockLLM(Provider):
     """Deterministic fake provider with simulated failures. No model, no network."""
 
     name = "mock"
+    provider_type = "mock"
 
     def __init__(self, mode: MockMode = MockMode.OK, delay_seconds: float = 0.0) -> None:
         self.mode = mode

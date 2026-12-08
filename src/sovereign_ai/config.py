@@ -16,6 +16,8 @@ class Settings(BaseSettings):
     environment: Literal["dev", "test", "prod"] = "dev"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     default_provider: Literal["mock"] = "mock"
+    opa_url: str = "http://localhost:8181"
+    opa_timeout_seconds: float = 0.5
 
 
 @lru_cache

@@ -10,3 +10,4 @@ class Tenant(BaseModel):
     name: str
     status: Literal["active", "suspended"] = "active"
     allowed_models: frozenset[str] = frozenset()
+    external_allowed: bool = False

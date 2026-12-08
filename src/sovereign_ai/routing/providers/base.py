@@ -50,6 +50,7 @@ class ProviderTimeout(ProviderError):
 
 class Provider(ABC):
     name: str
+    provider_type: Literal["mock", "local", "external"]
 
     @abstractmethod
     async def complete(self, request: ChatRequest) -> ChatResponse: ...

@@ -3,6 +3,7 @@ from fastapi.testclient import TestClient
 
 from sovereign_ai.api.main import create_app
 from sovereign_ai.identity.keys import hash_api_key
+from sovereign_ai.policies.fakes import StaticPolicyClient
 from sovereign_ai.tenants.store import InMemoryTenantStore
 
 BODY = {"model": "mock-small", "messages": [{"role": "user", "content": "Hi"}]}
@@ -12,7 +13,7 @@ BODY = {"model": "mock-small", "messages": [{"role": "user", "content": "Hi"}]}
 def env():
     store = InMemoryTenantStore()
     tenant, key = store.add_tenant("acme", {"mock-small"})
-    client = TestClient(create_app(tenant_store=store))
+    client = TestClient(create_app(tenant_store=store, policy_client=StaticPolicyClient()))
     return client, store, tenant, key
 
 

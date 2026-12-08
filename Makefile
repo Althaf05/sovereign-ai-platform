@@ -31,3 +31,10 @@ OPA_IMAGE ?= openpolicyagent/opa:1.23.0
 .PHONY: test-policy
 test-policy:
 > docker run --rm -v "$(CURDIR)/policies:/policies:ro" $(OPA_IMAGE) test /policies -v
+
+.PHONY: opa-up opa-down
+opa-up:
+> docker run -d --rm --name sovereignai-opa -p 127.0.0.1:8181:8181 -v "$(CURDIR)/policies/rego:/policies:ro" $(OPA_IMAGE) run --server --addr 0.0.0.0:8181 /policies
+
+opa-down:
+> docker stop sovereignai-opa
