@@ -1,5 +1,7 @@
 # SovereignAI
 
+![CI](https://github.com/Althaf05/sovereign-ai-platform/actions/workflows/ci.yml/badge.svg)
+
 A sovereignty-aware, multi-tenant LLMOps platform for GCC use cases: a private
 English and Arabic RAG service behind a secure AI gateway.
 

@@ -16,7 +16,7 @@ help: ## Show available commands
 > @echo "  make format   Auto-format code"
 
 install:
-> uv sync
+> uv sync --locked
 
 run:
 > uv run uvicorn sovereign_ai.api.main:app --reload --port 8000
